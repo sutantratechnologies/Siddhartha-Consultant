@@ -1,139 +1,433 @@
-import Link from "next/link";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import Image from 'next/image';
+import Link from 'next/link';
+import { SiteFooter } from '@/components/site-footer';
+import { SiteHeader } from '@/components/site-header';
+import { ArchitecturalIcon } from '@/components/ui/architectural-icon';
+import { ConsultationCTA } from '@/components/ui/consultation-cta';
+import { SectionHeader } from '@/components/ui/section-header';
+import { getGoogleReviews } from '@/lib/google-reviews';
+import {
+  SERVICES,
+  SITE_INFO,
+  WHY_CHOOSE_US,
+  WORKFLOW_STEPS,
+} from '@/lib/site-data';
 
-const containerClass = "mx-auto w-full max-w-[1180px] px-4 sm:px-6";
+const container = 'mx-auto w-full max-w-[1200px] px-5 sm:px-8';
 
-const sectionSpacing = "py-14 sm:py-16 lg:py-[88px]";
+function StarRating({ rating = 5 }: { rating?: number }) {
+  const filled = Math.max(1, Math.min(5, Math.round(rating)));
+  return (
+    <div
+      className="flex items-center gap-0.5"
+      aria-label={`${filled} out of 5 stars`}
+    >
+      {Array.from({ length: 5 }).map((_, index) => (
+        <svg
+          key={index}
+          viewBox="0 0 20 20"
+          fill="currentColor"
+          className={`h-4 w-4 ${index < filled ? 'text-[#FBBC04]' : 'text-[#DADCE0]'}`}
+          aria-hidden="true"
+        >
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+      ))}
+    </div>
+  );
+}
 
-export default function Home() {
+function GoogleMark() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" aria-hidden="true">
+      <path
+        fill="#4285F4"
+        d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.88Z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3.01c-1.07.72-2.44 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.96H1.28v3.1A12 12 0 0 0 12 24Z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.28 14.27A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.27v-3.1H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.37l4-3.1Z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 4.77c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.63l4 3.1c.95-2.85 3.6-4.96 6.72-4.96Z"
+      />
+    </svg>
+  );
+}
+
+export default async function Home() {
+  const googleReviewsData = await getGoogleReviews();
+
   return (
     <>
       <SiteHeader />
 
       <main>
-        {/* Hero */}
-        <section className="relative isolate grid min-h-[620px] place-items-center overflow-hidden text-white sm:min-h-[640px] lg:min-h-[680px]">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-20 bg-[url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=90')] bg-cover bg-center"
-          />
+        {/* 1. Full-Bleed Curved Hero Section */}
+        <section className="bg-white">
+          <div className="relative isolate flex min-h-[84vh] items-center overflow-hidden rounded-b-[36px] bg-black text-white shadow-[0_24px_60px_rgba(33,56,78,0.12)] sm:min-h-[88vh] sm:rounded-b-[56px] lg:min-h-[92vh] lg:rounded-b-[72px]">
+            <Image
+              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=90"
+              alt="Modern luxury residential home exterior with clean architectural lines"
+              fill
+              priority
+              sizes="100vw"
+              className="-z-20 object-cover object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 bg-linear-to-b from-black/45 via-black/15 to-black/65"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 bg-linear-to-r from-black/55 via-black/20 to-transparent"
+            />
 
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-linear-to-r from-[#042b52]/90 via-[#042b52]/70 to-[#042b52]/35"
-          />
+            <div className={`${container} pt-32 pb-20 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28`}>
+              <div className="max-w-3xl">
+                <p className="inline-flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-white/90 uppercase">
+                  <span aria-hidden="true" className="h-px w-8 bg-accent" />
+                  Architecture · Structural Engineering · Construction Consultancy
+                </p>
 
-          <div className={`${containerClass} py-16 sm:py-20 lg:py-24`}>
-            <div className="max-w-3xl">
-              <p className="mb-3 text-[11px] font-bold tracking-[0.15em] text-[#dceafa] uppercase sm:text-xs">
-                Civil engineering · Kathmandu · Butwal
-              </p>
+                <h1 className="mt-5 font-heading text-4xl leading-[1.06] font-semibold tracking-[-0.03em] text-white sm:text-5xl lg:text-[64px]">
+                  Architecture &amp; Engineering Built for Lasting Value.
+                </h1>
 
-              <h1 className="mb-5 max-w-[720px] text-[clamp(2.5rem,7vw,4.75rem)] leading-[1.08] font-bold tracking-[-0.025em]">
-                Building strong foundations for the future.
-              </h1>
+                <p className="mt-6 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg sm:leading-relaxed">
+                  Siddhartha Architect &amp; Consultant delivers integrated
+                  architectural design, seismic-resilient structural engineering,
+                  interior space planning, and construction execution across
+                  Kathmandu, Butwal, and Nepal.
+                </p>
 
-              <p className="max-w-[580px] text-base leading-relaxed text-[#f3f1eb] sm:text-lg">
-                Practical engineering, architectural planning and construction
-                support for residential and commercial projects across Nepal.
-              </p>
+                <div className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+                  <a
+                    href={SITE_INFO.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold tracking-wide text-white transition-colors duration-200 hover:bg-accent-hover"
+                  >
+                    Chat on WhatsApp
+                    <span aria-hidden="true">→</span>
+                  </a>
+
+                  <a
+                    href={SITE_INFO.phoneHref}
+                    className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/35 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-xs transition-colors duration-200 hover:border-white/65 hover:bg-white/20"
+                  >
+                    Call {SITE_INFO.phone}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 2. Company Introduction */}
+        <section className="bg-white py-20 sm:py-24 lg:py-28">
+          <div className={container}>
+            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+              <div className="lg:col-span-6">
+                <SectionHeader
+                  eyebrow="The Practice"
+                  title="Where architectural vision meets structural precision"
+                  description="Based in Butwal with active projects across Kathmandu and Nepal, Siddhartha Architect & Consultant bridges design sensibility with practical engineering execution."
+                />
+
+                <p className="mt-5 text-base leading-relaxed text-muted">
+                  Great buildings require more than compelling drawings—they
+                  demand buildable details, honest cost planning, and
+                  accountable supervision on site. Our multidisciplinary team
+                  guides homeowners, institutions, and commercial developers
+                  from initial site feasibility through final handover.
+                </p>
+
+                <div className="mt-9 grid grid-cols-3 gap-6 border-t border-border pt-8">
+                  <div>
+                    <p className="m-0 font-heading text-2xl font-semibold text-ink sm:text-3xl">
+                      Turnkey
+                    </p>
+                    <p className="mt-1 mb-0 text-xs font-medium text-muted sm:text-sm">
+                      Design to Construction
+                    </p>
+                  </div>
+                  <div>
+                    <p className="m-0 font-heading text-2xl font-semibold text-ink sm:text-3xl">
+                      NBC
+                    </p>
+                    <p className="mt-1 mb-0 text-xs font-medium text-muted sm:text-sm">
+                      Code-Compliant Design
+                    </p>
+                  </div>
+                  <div>
+                    <p className="m-0 font-heading text-2xl font-semibold text-ink sm:text-3xl">
+                      Direct
+                    </p>
+                    <p className="mt-1 mb-0 text-xs font-medium text-muted sm:text-sm">
+                      WhatsApp Guidance
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-8">
+                  <Link
+                    href="/about"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-accent-hover"
+                  >
+                    Learn more about our practice
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-surface">
+                  <Image
+                    src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=85"
+                    alt="Architectural blueprints, technical drawings, and planning workspace"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Core Services */}
+        <section className="border-y border-border bg-surface py-20 sm:py-24 lg:py-28">
+          <div className={container}>
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <SectionHeader
+                eyebrow="Our Services"
+                title="Comprehensive architectural & construction consultancy"
+                description="Specialized architectural and engineering services structured to support every phase of residential, commercial, and institutional development."
+              />
 
               <Link
-                className="mt-8 inline-flex min-h-12 items-center justify-center bg-white px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-accent hover:text-white"
-                href="/contact"
+                href="/services"
+                className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-accent-hover"
               >
-                Discuss your project
+                View detailed services
+                <span aria-hidden="true">→</span>
               </Link>
             </div>
+
+            <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {SERVICES.map((service) => (
+                <article
+                  key={service.id}
+                  className="group flex flex-col justify-between rounded-2xl border border-border bg-white p-7 transition-all duration-200 hover:border-accent/40 hover:shadow-[0_12px_30px_rgba(33,56,78,0.06)]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-surface text-accent transition-colors duration-200 group-hover:bg-accent group-hover:text-white">
+                        <ArchitecturalIcon name={service.icon} className="h-5 w-5" />
+                      </span>
+                      <span className="font-heading text-xs font-semibold tracking-widest text-muted/70">
+                        {service.number}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-6 font-heading text-lg leading-snug font-semibold text-ink">
+                      {service.title}
+                    </h3>
+
+                    <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                      {service.shortDescription}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 border-t border-border pt-4">
+                    <Link
+                      href={`/services#${service.id}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-accent uppercase transition-colors hover:text-accent-hover"
+                    >
+                      Explore scope
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </article>
+              ))}
+
+              {/* Direct WhatsApp Summary Card */}
+              <article className="flex flex-col justify-between rounded-2xl border border-ink bg-ink p-7 text-white sm:col-span-2 lg:col-span-2">
+                <div>
+                  <span className="text-xs font-semibold tracking-[0.16em] text-white/70 uppercase">
+                    Direct Consultation
+                  </span>
+                  <h3 className="mt-4 max-w-lg font-heading text-2xl leading-snug font-semibold text-white">
+                    Need immediate guidance on design, structural safety, or construction?
+                  </h3>
+                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/80">
+                    No forms or lengthy waiting. Message our senior architects
+                    and engineers directly on WhatsApp to discuss your plot or
+                    building plans.
+                  </p>
+                </div>
+
+                <div className="mt-8">
+                  <a
+                    href={SITE_INFO.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+                  >
+                    Message on WhatsApp
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </article>
+            </div>
           </div>
         </section>
 
-        {/* Introduction */}
-        <section className={`${containerClass} py-10 sm:py-12 lg:py-14`}>
-          <div className="grid grid-cols-1 gap-5 sm:gap-7 lg:grid-cols-[0.75fr_1.25fr] lg:items-start lg:gap-14">
-            <div>
-              <p className="mb-3 text-xs font-bold tracking-[0.12em] text-accent uppercase">
-                Built with purpose
-              </p>
-              <h2 className="m-0 max-w-[520px] text-[28px] leading-[1.25] font-bold tracking-[-0.02em] text-ink sm:text-[34px]">
-                Technical expertise and reliable delivery
-              </h2>
-            </div>
+        {/* 4. Why Choose Us */}
+        <section className="arch-grid-bg bg-white py-20 sm:py-24 lg:py-28">
+          <div className={container}>
+            <SectionHeader
+              eyebrow="Why Choose Siddhartha"
+              title="Engineered for certainty, built with architectural care"
+              description="Clients trust our practice because we unite technical discipline with direct, personal communication at every milestone."
+            />
 
-            <div className="lg:border-l lg:border-stone lg:pl-8">
-              <p className="m-0 max-w-[650px] text-base leading-7 text-muted sm:text-lg sm:leading-8">
-                From initial feasibility and drawings through site execution,
-                Siddhartha Consultant and Architect provides clear guidance at every stage.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Services */}
-        <section className={`${containerClass} pb-10 sm:pb-12 lg:pb-14`}>
-          <div className="border-t border-stone pt-8 sm:pt-9">
-            <p className="mb-3 text-xs font-bold tracking-[0.12em] text-accent uppercase">
-              Core expertise
-            </p>
-            <h2 className="mb-6 text-[28px] leading-[1.25] font-bold tracking-[-0.02em] text-ink sm:text-[34px]">
-              Support at every stage
-            </h2>
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
-              <article className="rounded-md border border-stone bg-white p-5">
-                <h3 className="mb-2 text-[17px] font-bold text-ink">Structural design</h3>
-                <p className="m-0 text-[15px] leading-7 text-muted">
-                  Safe, efficient structural solutions tailored to your site.
-                </p>
-              </article>
-
-              <article className="rounded-md border border-stone bg-white p-5">
-                <h3 className="mb-2 text-[17px] font-bold text-ink">Project planning</h3>
-                <p className="m-0 text-[15px] leading-7 text-muted">
-                  Feasibility, estimates, scheduling and construction oversight.
-                </p>
-              </article>
-
-              <article className="rounded-md border border-stone bg-white p-5">
-                <h3 className="mb-2 text-[17px] font-bold text-ink">Architecture</h3>
-                <p className="m-0 text-[15px] leading-7 text-muted">
-                  Functional planning and considered design for lasting spaces.
-                </p>
-              </article>
+            <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {WHY_CHOOSE_US.map((item) => (
+                <article
+                  key={item.title}
+                  className="rounded-2xl border border-border bg-white p-7"
+                >
+                  <span className="inline-block rounded-full bg-surface px-3.5 py-1 text-xs font-semibold tracking-wider text-accent uppercase">
+                    {item.metric}
+                  </span>
+                  <h3 className="mt-5 font-heading text-lg font-semibold text-ink">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                    {item.description}
+                  </p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* Contact CTA */}
-        <section className="bg-ink py-12 text-white sm:py-16 lg:py-20">
-          <div className={containerClass}>
-            <div className="max-w-2xl">
-              <p className="mb-3 text-xs font-bold tracking-[0.12em] text-[#dceafa] uppercase">
-                Start a project
-              </p>
+        {/* 5. Our Working Process */}
+        <section className="border-t border-border bg-surface py-20 sm:py-24 lg:py-28">
+          <div className={container}>
+            <SectionHeader
+              eyebrow="How We Work"
+              title="A disciplined four-stage project workflow"
+              description="Structured milestones keep design intent, structural safety, budgets, and site execution aligned from your first WhatsApp message to handover."
+            />
 
-              <h2 className="mb-4 text-[32px] leading-[1.2] font-bold tracking-[-0.02em] sm:text-[38px] lg:text-[42px]">
-                Have a project in mind?
-              </h2>
+            <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+              {WORKFLOW_STEPS.map((item) => (
+                <article
+                  key={item.step}
+                  className="relative rounded-2xl border border-border bg-white p-7"
+                >
+                  <span className="font-heading text-3xl font-semibold tracking-tight text-accent/25">
+                    {item.step}
+                  </span>
+                  <h3 className="mt-4 font-heading text-lg font-semibold text-ink">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                    {item.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-              <p className="max-w-[560px] text-base leading-7 text-[#dceafa] sm:text-lg sm:leading-8">
-                Tell us what you have in mind and our team will help you take
-                the next step.
-              </p>
+        {/* 6. Google Reviews & Client Opinions */}
+        <section className="border-t border-border bg-surface py-20 sm:py-24 lg:py-28">
+          <div className={container}>
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <SectionHeader
+                eyebrow="Google Reviews"
+                title="Client opinions on our work"
+                description="Verified feedback from homeowners and clients on Google Maps."
+              />
 
-              <Link
-                className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-md bg-white px-6 py-3 text-base font-bold text-ink transition-colors hover:bg-accent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto"
-                href="/contact"
+              <a
+                href={googleReviewsData.googleMapsUri}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-3 rounded-full border border-[#DADCE0] bg-white px-5 py-3 shadow-[0_1px_3px_rgba(60,64,67,0.08)] transition-shadow hover:shadow-[0_2px_6px_rgba(60,64,67,0.14)]"
               >
-                Start a conversation
-              </Link>
+                <GoogleMark />
+                <StarRating rating={googleReviewsData.rating} />
+                <span className="text-sm font-semibold text-[#202124]">
+                  {googleReviewsData.rating.toFixed(1)} · Google Reviews
+                  {googleReviewsData.totalReviews
+                    ? ` (${googleReviewsData.totalReviews})`
+                    : ''}
+                </span>
+              </a>
+            </div>
+
+            <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+              {googleReviewsData.reviews.map((review) => {
+                const initial = review.author.trim().charAt(0).toUpperCase();
+                return (
+                  <figure
+                    key={review.author}
+                    className="m-0 flex flex-col justify-between rounded-2xl border border-[#DADCE0] bg-white p-7 shadow-[0_1px_3px_rgba(60,64,67,0.08)]"
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-center gap-3">
+                          <span
+                            aria-hidden="true"
+                            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-semibold text-white"
+                          >
+                            {initial}
+                          </span>
+                          <div>
+                            <p className="m-0 font-heading text-sm font-semibold text-[#202124]">
+                              {review.author}
+                            </p>
+                            <p className="mt-0.5 mb-0 text-xs text-[#5F6368]">
+                              {review.context}
+                            </p>
+                          </div>
+                        </div>
+
+                        <GoogleMark />
+                      </div>
+
+                      <div className="mt-4">
+                        <StarRating rating={review.rating} />
+                      </div>
+
+                      <blockquote className="m-0 mt-3 text-[15px] leading-relaxed text-[#3C4043]">
+                        “{review.quote}”
+                      </blockquote>
+                    </div>
+                  </figure>
+                );
+              })}
             </div>
           </div>
         </section>
+
+        {/* 7. Direct WhatsApp & Phone CTA */}
+        <ConsultationCTA />
       </main>
 
+      {/* 8. Professional Footer */}
       <SiteFooter />
     </>
   );
 }
+
