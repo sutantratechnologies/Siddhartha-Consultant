@@ -6,12 +6,42 @@ import { ArchitecturalIcon } from '@/components/ui/architectural-icon';
 import { ConsultationCTA } from '@/components/ui/consultation-cta';
 import { SectionHeader } from '@/components/ui/section-header';
 import { getGoogleReviews } from '@/lib/google-reviews';
+import type { Metadata } from 'next';
 import {
   SERVICES,
   SITE_INFO,
   WHY_CHOOSE_US,
   WORKFLOW_STEPS,
 } from '@/lib/site-data';
+
+
+export const metadata: Metadata = {
+  title: 'Architectural Design & Construction Consultancy in Butwal, Nepal',
+  description:
+    'Looking for architectural design, house planning, structural engineering or construction consultancy in Butwal, Nepal? Let Siddhartha Architect & Consultant help bring your vision to life.',
+
+  alternates: {
+    canonical: 'https://www.siddharthaconsultant.com/',
+  },
+
+  openGraph: {
+    title: 'Siddhartha Architect & Consultant | Butwal, Nepal',
+    description:
+      'Professional architectural design, house planning, structural engineering and construction consultancy in Butwal, Lumbini, Nepal.',
+    url: 'https://www.siddharthaconsultant.com/',
+    siteName: 'Siddhartha Architect & Consultant',
+    locale: 'en_US',
+    type: 'website',
+  },
+
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Siddhartha Architect & Consultant',
+    description:
+      'Architectural design, structural engineering and construction consultancy in Nepal.',
+  },
+};
+
 
 const container = 'mx-auto w-full max-w-[1200px] px-5 sm:px-8';
 
@@ -96,7 +126,7 @@ export default async function Home() {
                 </p>
 
                 <h1 className="mt-5 font-heading text-4xl leading-[1.06] font-semibold tracking-[-0.03em] text-white sm:text-5xl lg:text-[64px]">
-                  Building strong, thoughtful spaces.
+                  Thoughtful Architectural Design & Construction in Nepal.
                 </h1>
 
                 <p className="mt-6 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg sm:leading-relaxed">
