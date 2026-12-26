@@ -92,18 +92,16 @@ export default async function Home() {
               <div className="max-w-3xl">
                 <p className="inline-flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-white/90 uppercase">
                   <span aria-hidden="true" className="h-px w-8 bg-accent" />
-                  Architecture · Structural Engineering · Construction Consultancy
+                  Architects · Engineers · Builders
                 </p>
 
                 <h1 className="mt-5 font-heading text-4xl leading-[1.06] font-semibold tracking-[-0.03em] text-white sm:text-5xl lg:text-[64px]">
-                  Architecture &amp; Engineering Built for Lasting Value.
+                  Building strong, thoughtful spaces.
                 </h1>
 
                 <p className="mt-6 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg sm:leading-relaxed">
-                  Siddhartha Architect &amp; Consultant delivers integrated
-                  architectural design, seismic-resilient structural engineering,
-                  interior space planning, and construction execution across
-                  Kathmandu, Butwal, and Nepal.
+                  Home design, structural engineering, and construction support
+                  in Butwal, Lumbini, and across Nepal.
                 </p>
 
                 <div className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
@@ -135,42 +133,39 @@ export default async function Home() {
             <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-6">
                 <SectionHeader
-                  eyebrow="The Practice"
-                  title="Where architectural vision meets structural precision"
-                  description="Based in Butwal with active projects across Kathmandu and Nepal, Siddhartha Architect & Consultant bridges design sensibility with practical engineering execution."
+                  eyebrow="About Us"
+                  title="Practical design and honest work"
+                  description="Based in Butwal, Lumbini with work across Nepal, we help you plan, design, and build with confidence."
                 />
 
                 <p className="mt-5 text-base leading-relaxed text-muted">
-                  Great buildings require more than compelling drawings—they
-                  demand buildable details, honest cost planning, and
-                  accountable supervision on site. Our multidisciplinary team
-                  guides homeowners, institutions, and commercial developers
-                  from initial site feasibility through final handover.
+                  We handle drawings, engineering, and site supervision
+                  together—keeping your project clear, safe, and on budget.
                 </p>
 
                 <div className="mt-9 grid grid-cols-3 gap-6 border-t border-border pt-8">
                   <div>
                     <p className="m-0 font-heading text-2xl font-semibold text-ink sm:text-3xl">
-                      Turnkey
+                      Complete
                     </p>
                     <p className="mt-1 mb-0 text-xs font-medium text-muted sm:text-sm">
-                      Design to Construction
+                      Design &amp; Construction
                     </p>
                   </div>
                   <div>
                     <p className="m-0 font-heading text-2xl font-semibold text-ink sm:text-3xl">
-                      NBC
+                      Trusted
                     </p>
                     <p className="mt-1 mb-0 text-xs font-medium text-muted sm:text-sm">
-                      Code-Compliant Design
+                      Architects &amp; Engineers
                     </p>
                   </div>
                   <div>
                     <p className="m-0 font-heading text-2xl font-semibold text-ink sm:text-3xl">
-                      Direct
+                      Easy
                     </p>
                     <p className="mt-1 mb-0 text-xs font-medium text-muted sm:text-sm">
-                      WhatsApp Guidance
+                      WhatsApp Support
                     </p>
                   </div>
                 </div>
@@ -202,13 +197,13 @@ export default async function Home() {
         </section>
 
         {/* 3. Core Services */}
-        <section className="border-y border-border bg-surface py-20 sm:py-24 lg:py-28">
+        <section className="bg-white py-20 sm:py-24 lg:py-28">
           <div className={container}>
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <SectionHeader
                 eyebrow="Our Services"
-                title="Comprehensive architectural & construction consultancy"
-                description="Specialized architectural and engineering services structured to support every phase of residential, commercial, and institutional development."
+                title="How we can help"
+                description="Design, engineering, and construction support for your project."
               />
 
               <Link
@@ -258,18 +253,17 @@ export default async function Home() {
               ))}
 
               {/* Direct WhatsApp Summary Card */}
-              <article className="flex flex-col justify-between rounded-2xl border border-ink bg-ink p-7 text-white sm:col-span-2 lg:col-span-2">
+              <article className="flex flex-col justify-between rounded-2xl border border-accent bg-accent p-7 text-white sm:col-span-2 lg:col-span-2">
                 <div>
                   <span className="text-xs font-semibold tracking-[0.16em] text-white/70 uppercase">
                     Direct Consultation
                   </span>
                   <h3 className="mt-4 max-w-lg font-heading text-2xl leading-snug font-semibold text-white">
-                    Need immediate guidance on design, structural safety, or construction?
+                    Need quick advice on your plot or building plan?
                   </h3>
                   <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/80">
-                    No forms or lengthy waiting. Message our senior architects
-                    and engineers directly on WhatsApp to discuss your plot or
-                    building plans.
+                    Message our senior team directly on WhatsApp—no forms or
+                    waiting.
                   </p>
                 </div>
 
@@ -278,7 +272,7 @@ export default async function Home() {
                     href={SITE_INFO.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-accent transition-colors hover:bg-white/90"
                   >
                     Message on WhatsApp
                     <span aria-hidden="true">→</span>
@@ -290,12 +284,12 @@ export default async function Home() {
         </section>
 
         {/* 4. Why Choose Us */}
-        <section className="arch-grid-bg bg-white py-20 sm:py-24 lg:py-28">
+        <section className="bg-white py-20 sm:py-24 lg:py-28">
           <div className={container}>
             <SectionHeader
-              eyebrow="Why Choose Siddhartha"
-              title="Engineered for certainty, built with architectural care"
-              description="Clients trust our practice because we unite technical discipline with direct, personal communication at every milestone."
+              eyebrow="Why Choose Us"
+              title="Simple, honest, and dependable"
+              description="Safe structures, clear pricing, and direct communication."
             />
 
             <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -320,12 +314,12 @@ export default async function Home() {
         </section>
 
         {/* 5. Our Working Process */}
-        <section className="border-t border-border bg-surface py-20 sm:py-24 lg:py-28">
+        <section className="bg-white py-20 sm:py-24 lg:py-28">
           <div className={container}>
             <SectionHeader
               eyebrow="How We Work"
-              title="A disciplined four-stage project workflow"
-              description="Structured milestones keep design intent, structural safety, budgets, and site execution aligned from your first WhatsApp message to handover."
+              title="Four simple steps"
+              description="From your first message to handing over the keys."
             />
 
             <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -350,13 +344,13 @@ export default async function Home() {
         </section>
 
         {/* 6. Google Reviews & Client Opinions */}
-        <section className="border-t border-border bg-surface py-20 sm:py-24 lg:py-28">
+        <section className="bg-white py-20 sm:py-24 lg:py-28">
           <div className={container}>
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <SectionHeader
                 eyebrow="Google Reviews"
                 title="Client opinions on our work"
-                description="Verified feedback from homeowners and clients on Google Maps."
+                description="Verified feedback from our clients on Google Maps."
               />
 
               <a

@@ -9,7 +9,7 @@ import { WHY_CHOOSE_US, WORKFLOW_STEPS } from '@/lib/site-data';
 export const metadata: Metadata = {
   title: 'About Us',
   description:
-    'Learn about Siddhartha Architect & Consultant — an integrated architecture, structural engineering, and construction consultancy in Butwal and Kathmandu, Nepal.',
+    'Learn about Siddhartha Architect & Consultant — an integrated architecture, structural engineering, and construction consultancy in Butwal, Lumbini, Nepal.',
 };
 
 const container = 'mx-auto w-full max-w-[1200px] px-5 sm:px-8';
@@ -42,12 +42,12 @@ export default function AboutPage() {
 
       <main>
         {/* Page Header */}
-        <section className="arch-grid-bg border-b border-border bg-surface py-16 sm:py-20 lg:py-24">
+        <section className="bg-white pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-28">
           <div className={container}>
             <SectionHeader
               eyebrow="About Siddhartha"
               title="Architecture & civil engineering grounded in practical experience"
-              description="We combine regional context across Butwal and Kathmandu with the technical discipline of an integrated architecture and construction consultancy."
+              description="We combine regional context in Butwal, Lumbini with the technical discipline of an integrated architecture and construction consultancy."
             />
           </div>
         </section>
@@ -63,7 +63,7 @@ export default function AboutPage() {
                 />
 
                 <p className="mt-5 text-base leading-relaxed text-muted sm:text-[17px]">
-                  Based in Butwal with active consultancy across Kathmandu and
+                  Based in Haat Bazaar Line, Butwal-05, Lumbini with projects across
                   Nepal, Siddhartha Architect &amp; Consultant helps private
                   homeowners, commercial developers, and institutions plan,
                   design, and deliver buildings with precision.
@@ -113,7 +113,7 @@ export default function AboutPage() {
         </section>
 
         {/* Why Choose Us */}
-        <section className="border-t border-border bg-surface py-20 sm:py-24">
+        <section className="bg-white py-20 sm:py-24">
           <div className={container}>
             <SectionHeader
               eyebrow="Standards"
@@ -143,7 +143,7 @@ export default function AboutPage() {
         </section>
 
         {/* Process */}
-        <section className="border-t border-border bg-white py-20 sm:py-24">
+        <section className="bg-white py-20 sm:py-24">
           <div className={container}>
             <SectionHeader
               eyebrow="Methodology"

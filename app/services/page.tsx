@@ -21,7 +21,7 @@ export default function ServicesPage() {
 
       <main>
         {/* Page Header */}
-        <section className="arch-grid-bg border-b border-border bg-surface py-16 sm:py-20 lg:py-24">
+        <section className="bg-white pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-28">
           <div className={container}>
             <SectionHeader
               eyebrow="Our Capabilities"

@@ -8,21 +8,11 @@ interface ConsultationCTAProps {
 
 export function ConsultationCTA({
   eyebrow = 'Direct Consultation',
-  title = 'Have a project or property question? Message us directly on WhatsApp.',
-  description = 'Skip lengthy forms. Connect directly with our architects and civil engineers on WhatsApp or by phone for prompt, practical guidance.',
+  title = 'Ready to discuss your project?',
+  description = 'Message our architects and engineers directly on WhatsApp or call us for quick, clear guidance.',
 }: ConsultationCTAProps) {
   return (
-    <section className="relative overflow-hidden bg-ink py-20 text-white sm:py-24 lg:py-28">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-10"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
-          backgroundSize: '64px 64px',
-        }}
-      />
-
+    <section className="relative overflow-hidden bg-accent pt-20 pb-28 text-white sm:pt-24 sm:pb-36 lg:pt-28 lg:pb-40">
       <div className="relative mx-auto w-full max-w-[1200px] px-5 sm:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.35fr_0.65fr] lg:gap-16">
           <div>
@@ -45,7 +35,7 @@ export function ConsultationCTA({
               href={SITE_INFO.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold tracking-wide text-white transition-all duration-200 hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-semibold tracking-wide text-accent transition-all duration-200 hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               Chat on WhatsApp
               <span aria-hidden="true">→</span>

@@ -67,12 +67,6 @@ export default function ElasticScrollOverlay() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-30 overflow-hidden"
     >
-      {/* Top motion-blur band ("Blur while scrolling") */}
-      <div className="elastic-blur-top absolute inset-x-0 top-0 h-[24vh]" />
-
-      {/* Bottom motion-blur band ("Blur while scrolling") */}
-      <div className="elastic-blur-bottom absolute inset-x-0 bottom-0 h-[24vh]" />
-
       {/* Dynamic Hourglass Edge Curve Mask */}
       <svg
         viewBox="0 0 100 100"

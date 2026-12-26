@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: '%s | Siddhartha Architect & Consultant',
   },
   description:
-    'Premier architectural design, structural engineering, interior space planning, and construction consultancy in Kathmandu and Butwal, Nepal.',
+    'Architectural design, structural engineering, interior space planning, and construction consultancy in Butwal, Lumbini, Nepal.',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },

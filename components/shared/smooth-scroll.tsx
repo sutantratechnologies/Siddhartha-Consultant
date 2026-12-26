@@ -37,7 +37,6 @@ export default function SmoothScroll() {
 
     const resetElasticVars = () => {
       root.style.setProperty('--elastic-pinch', '0');
-      root.style.setProperty('--elastic-blur', '0px');
       root.style.setProperty('--elastic-tilt', '0deg');
     };
 
@@ -63,11 +62,9 @@ export default function SmoothScroll() {
 
     const applyElasticState = (curve: number, direction: number) => {
       const clamped = Math.max(0, Math.min(1, curve));
-      const blurPx = (clamped * 5.5).toFixed(2);
       const tiltDeg = (clamped * direction * 0.45).toFixed(3);
 
       root.style.setProperty('--elastic-pinch', clamped.toFixed(4));
-      root.style.setProperty('--elastic-blur', `${blurPx}px`);
       root.style.setProperty('--elastic-tilt', `${tiltDeg}deg`);
 
       window.dispatchEvent(

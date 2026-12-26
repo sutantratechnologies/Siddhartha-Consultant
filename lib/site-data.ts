@@ -11,6 +11,7 @@ export interface ServiceItem {
   id: string;
   number: string;
   title: string;
+  shortTitle: string;
   shortDescription: string;
   description: string;
   deliverables: string[];
@@ -43,9 +44,12 @@ export const SITE_INFO = {
   email: 'siddharthaconsultant@gmail.com',
   emailHref: 'mailto:siddharthaconsultant@gmail.com',
   whatsappHref: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_DEFAULT_MESSAGE)}`,
-  locations: 'Butwal & Kathmandu, Nepal',
-  primaryOffice: 'Butwal, Rupandehi, Nepal',
-  serviceArea: 'Kathmandu, Butwal & Across Nepal',
+  locations: 'Butwal, Lumbini, Nepal',
+  primaryOffice: 'Haat Bazaar Line, Butwal-05, Lumbini',
+  mapsHref:
+    'https://www.google.com/maps/place/?q=place_id:ChIJUTNnpe6HljkRyhS7-0LOnuk',
+  serviceArea: 'Butwal, Lumbini & Across Nepal',
+  registrationNumber: '609210194',
 };
 
 export function getWhatsAppUrl(customMessage?: string): string {
@@ -58,8 +62,9 @@ export const SERVICES: ServiceItem[] = [
     id: 'architectural-design',
     number: '01',
     title: 'Architectural Design & Consultancy',
+    shortTitle: 'Architectural Design',
     shortDescription:
-      'Context-responsive architectural concepts, spatial planning, and municipal-ready working drawings.',
+      'House plans, 3D views, and municipality drawings.',
     description:
       'We craft enduring architectural designs tailored to site topography, natural light, climate, and client aspirations—from conceptual massing and 3D visualization to complete municipal and construction documentation.',
     deliverables: [
@@ -73,8 +78,9 @@ export const SERVICES: ServiceItem[] = [
     id: 'construction-execution',
     number: '02',
     title: 'Construction & Project Execution',
+    shortTitle: 'Construction & Execution',
     shortDescription:
-      'Turnkey construction delivery and rigorous site supervision ensuring quality, safety, and precision.',
+      'Full construction and daily site supervision.',
     description:
       'From excavation to final handover, our engineers and site supervisors manage contractors, material quality, and workmanship standards so every detail on the blueprint is faithfully built.',
     deliverables: [
@@ -88,8 +94,9 @@ export const SERVICES: ServiceItem[] = [
     id: 'interior-design',
     number: '03',
     title: 'Interior Design & Space Planning',
+    shortTitle: 'Interior & Space Planning',
     shortDescription:
-      'Refined, functional interiors that balance material warmth, acoustics, lighting, and daily usability.',
+      'Comfortable, practical room layouts and lighting.',
     description:
       'We design cohesive residential and commercial interiors with thoughtful circulation, bespoke millwork detailing, lighting layouts, and curated material palettes built for longevity.',
     deliverables: [
@@ -103,8 +110,9 @@ export const SERVICES: ServiceItem[] = [
     id: 'project-planning',
     number: '04',
     title: 'Project Planning & Management',
+    shortTitle: 'Project Planning',
     shortDescription:
-      'Feasibility studies, BOQ estimation, scheduling, and transparent cost control from day one.',
+      'Clear cost estimates, schedules, and budget tracking.',
     description:
       'Clear planning prevents costly delays. We prepare detailed Bills of Quantities (BOQ), realistic construction timelines, and milestone tracking to keep your investment predictable and on schedule.',
     deliverables: [
@@ -118,8 +126,9 @@ export const SERVICES: ServiceItem[] = [
     id: 'structural-design',
     number: '05',
     title: 'Structural Design & Consultancy',
+    shortTitle: 'Structural Consultancy',
     shortDescription:
-      'Seismic-resilient RCC and steel structural engineering compliant with Nepal National Building Code.',
+      'Strong, earthquake-safe building engineering.',
     description:
       'Engineered for safety in Nepal’s seismic zone, our structural team delivers optimized foundation, frame, and reinforcement designs that balance structural integrity with material efficiency.',
     deliverables: [
@@ -133,8 +142,9 @@ export const SERVICES: ServiceItem[] = [
     id: 'renovation-repairs',
     number: '06',
     title: 'Renovation, Maintenance & Structural Repairs',
+    shortTitle: 'Renovation & Repairs',
     shortDescription:
-      'Condition assessments, seismic retrofitting, and adaptive modernization of existing buildings.',
+      'Building repairs, strengthening, and modern upgrades.',
     description:
       'We evaluate aging or damaged structures, diagnose structural or waterproofing issues, and execute targeted retrofitting and architectural upgrades that extend building life and value.',
     deliverables: [
@@ -148,8 +158,9 @@ export const SERVICES: ServiceItem[] = [
     id: 'residential-commercial',
     number: '07',
     title: 'Residential & Commercial Development',
+    shortTitle: 'Residential & Commercial',
     shortDescription:
-      'End-to-end advisory and execution for custom residences, apartments, offices, and mixed-use buildings.',
+      'Complete support for homes, offices, and shops.',
     description:
       'Whether developing a private family residence or a multi-story commercial complex, we align architectural appeal, structural reliability, and commercial viability into one unified delivery model.',
     deliverables: [
@@ -163,55 +174,55 @@ export const SERVICES: ServiceItem[] = [
 
 export const WHY_CHOOSE_US = [
   {
-    metric: 'NBC Compliant',
-    title: 'Seismic-First Engineering',
+    metric: 'Safe & Strong',
+    title: 'Earthquake-Safe Design',
     description:
-      'Every structure is engineered to meet or exceed Nepal National Building Code standards for long-term safety and resilience.',
+      'Built to follow Nepal’s building safety rules for lasting peace of mind.',
   },
   {
-    metric: 'Single-Point',
-    title: 'Integrated Design & Build',
+    metric: 'One Team',
+    title: 'Design & Build Together',
     description:
-      'Seamless coordination between architects, structural engineers, and site supervisors eliminates costly gaps between drawing and construction.',
+      'Architects, engineers, and site supervisors working as one team.',
   },
   {
-    metric: '100% Transparent',
-    title: 'Disciplined Cost & Timeline Control',
+    metric: 'Clear Costs',
+    title: 'Honest Pricing',
     description:
-      'Detailed BOQs, clear material specifications, and milestone reporting ensure financial clarity before and during execution.',
+      'Clear cost estimates and material details before work begins.',
   },
   {
-    metric: 'Direct Access',
-    title: 'Personal Guidance on WhatsApp',
+    metric: 'Always Here',
+    title: 'Direct WhatsApp Support',
     description:
-      'No complicated portals or forms—speak directly with our senior engineers and architects whenever you need clarity or updates.',
+      'Message or call our team directly anytime—no forms or delays.',
   },
 ];
 
 export const WORKFLOW_STEPS: ProcessStep[] = [
   {
     step: '01',
-    title: 'Direct WhatsApp or Phone Consultation',
+    title: 'WhatsApp or Call',
     description:
-      'Message us on WhatsApp or call directly to share your site location, requirements, and timeline with our senior team.',
+      'Message or call us directly to share your plot location and plans.',
   },
   {
     step: '02',
-    title: 'Architectural & Structural Design',
+    title: 'Plans & Engineering',
     description:
-      'Our studio develops practical spatial layouts, 3D concepts, and seismic-resilient structural systems tailored to your plot.',
+      'We prepare clear floor plans, 3D views, and strong structural drawings.',
   },
   {
     step: '03',
-    title: 'Approvals, BOQ & Scheduling',
+    title: 'Approvals & Budget',
     description:
-      'We finalize municipal drawings, detailed Bills of Quantities, material specifications, and a clear execution schedule.',
+      'Municipality drawings, clear cost estimates, and a simple timeline.',
   },
   {
     step: '04',
-    title: 'Execution, Supervision & Handover',
+    title: 'Construction & Handover',
     description:
-      'Dedicated site engineering oversight, quality checks at every stage, and a documented, ready-to-occupy handover.',
+      'Careful site supervision and quality checks until your keys are handed over.',
   },
 ];
 

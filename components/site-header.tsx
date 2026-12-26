@@ -85,7 +85,7 @@ export function SiteHeader() {
             >
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/95 p-1 shadow-xs sm:h-12 sm:w-12">
                 <Image
-                  src="/logo.webp"
+                  src="/logo.png"
                   alt={SITE_INFO.name}
                   width={48}
                   height={48}
@@ -266,7 +266,7 @@ export function SiteHeader() {
               className="flex items-center gap-2.5"
             >
               <Image
-                src="/logo.webp"
+                src="/logo.png"
                 alt={SITE_INFO.name}
                 width={40}
                 height={40}
